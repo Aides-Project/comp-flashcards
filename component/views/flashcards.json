@@ -1,0 +1,380 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.flashcards.name",
+  "state": {
+    "query": "",
+    "grade": "good"
+  },
+  "dataSources": [
+    {
+      "id": "rows",
+      "operation": "list",
+      "input": {
+        "limit": 500,
+        "sort": "nextDate"
+      }
+    },
+    {
+      "id": "due",
+      "operation": "due"
+    },
+    {
+      "id": "passages",
+      "operation": "search",
+      "input": {
+        "query": "$state.query"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "prepare",
+      "operation": "prepare",
+      "name": "@l10n:action.preview",
+      "input": {
+        "id": "$new.id",
+        "revision": "$data.rows.revision",
+        "document": "$row.id",
+        "version": "$row.version",
+        "location": "$row.location",
+        "question": "$state.question"
+      }
+    },
+    {
+      "id": "prepare-save",
+      "operation": "save",
+      "name": "@l10n:action.confirm",
+      "input": {
+        "revision": "$result.revision",
+        "records": "$result.records"
+      }
+    },
+    {
+      "id": "grade",
+      "operation": "grade",
+      "name": "@l10n:action.grade",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "grade": "$state.grade"
+      }
+    },
+    {
+      "id": "grade-save",
+      "operation": "save",
+      "name": "@l10n:action.confirm",
+      "input": {
+        "revision": "$result.revision",
+        "records": "$result.records"
+      }
+    },
+    {
+      "id": "edit",
+      "operation": "save",
+      "name": "@l10n:action.save",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "question": "$state.edit-question",
+            "answer": "$state.edit-answer",
+            "nextDate": "$state.edit-nextDate",
+            "interval": "$row.interval",
+            "document": "$row.document",
+            "versionOfDocument": "$row.versionOfDocument",
+            "location": "$row.location",
+            "sourceName": "$row.sourceName"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete",
+      "operation": "delete",
+      "name": "@l10n:action.delete",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "revision": "$data.rows.revision"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "list",
+      "title": "@l10n:widget.due.name",
+      "source": "due",
+      "fields": [
+        "question",
+        "nextDate",
+        "answer"
+      ],
+      "columns": {
+        "question": {
+          "label": "@l10n:field.question"
+        },
+        "nextDate": {
+          "label": "@l10n:field.nextDate",
+          "format": "date"
+        },
+        "answer": {
+          "label": "@l10n:field.answer",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "segmented",
+          "id": "grade",
+          "title": "@l10n:grade",
+          "options": [
+            "again",
+            "good",
+            "easy"
+          ],
+          "optionLabels": [
+            "@l10n:option.again",
+            "@l10n:option.good",
+            "@l10n:option.easy"
+          ]
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.grade",
+          "action": "grade"
+        },
+        {
+          "type": "result",
+          "action": "grade",
+          "fields": [
+            "nextDate",
+            "interval"
+          ],
+          "columns": {
+            "nextDate": {
+              "label": "@l10n:field.nextDate",
+              "format": "date"
+            },
+            "interval": {
+              "label": "@l10n:field.interval"
+            }
+          },
+          "itemsKey": "records"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.confirm",
+          "action": "grade-save"
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "id": "query",
+      "title": "@l10n:search"
+    },
+    {
+      "type": "list",
+      "source": "passages",
+      "fields": [
+        "name",
+        "location",
+        "text"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "location": {
+          "label": "@l10n:field.location"
+        },
+        "text": {
+          "label": "@l10n:field.text"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "question",
+          "title": "@l10n:field.question",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.preview",
+          "action": "prepare"
+        },
+        {
+          "type": "result",
+          "action": "prepare",
+          "fields": [
+            "question",
+            "answer",
+            "sourceName",
+            "location",
+            "nextDate"
+          ],
+          "columns": {
+            "question": {
+              "label": "@l10n:field.question"
+            },
+            "answer": {
+              "label": "@l10n:field.answer"
+            },
+            "sourceName": {
+              "label": "@l10n:field.sourceName"
+            },
+            "location": {
+              "label": "@l10n:field.location"
+            },
+            "nextDate": {
+              "label": "@l10n:field.nextDate",
+              "format": "date"
+            }
+          },
+          "itemsKey": "records"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.confirm",
+          "action": "prepare-save"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "source": "rows",
+      "fields": [
+        "question",
+        "answer",
+        "nextDate",
+        "interval",
+        "document",
+        "versionOfDocument",
+        "location",
+        "sourceName"
+      ],
+      "reference": [
+        "question",
+        "answer",
+        "nextDate",
+        "interval",
+        "location",
+        "sourceName"
+      ],
+      "columns": {
+        "question": {
+          "label": "@l10n:field.question"
+        },
+        "answer": {
+          "label": "@l10n:field.answer",
+          "detail": true
+        },
+        "nextDate": {
+          "label": "@l10n:field.nextDate",
+          "format": "date"
+        },
+        "interval": {
+          "label": "@l10n:field.interval",
+          "detail": true
+        },
+        "document": {
+          "label": "@l10n:field.document",
+          "detail": true
+        },
+        "versionOfDocument": {
+          "label": "@l10n:field.versionOfDocument",
+          "detail": true
+        },
+        "location": {
+          "label": "@l10n:field.location",
+          "detail": true
+        },
+        "sourceName": {
+          "label": "@l10n:field.sourceName",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "segmented",
+          "id": "grade",
+          "title": "@l10n:grade",
+          "options": [
+            "again",
+            "good",
+            "easy"
+          ],
+          "optionLabels": [
+            "@l10n:option.again",
+            "@l10n:option.good",
+            "@l10n:option.easy"
+          ]
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.grade",
+          "action": "grade"
+        },
+        {
+          "type": "result",
+          "action": "grade",
+          "fields": [
+            "nextDate",
+            "interval"
+          ],
+          "columns": {
+            "nextDate": {
+              "label": "@l10n:field.nextDate",
+              "format": "date"
+            },
+            "interval": {
+              "label": "@l10n:field.interval"
+            }
+          },
+          "itemsKey": "records"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.confirm",
+          "action": "grade-save"
+        },
+        {
+          "type": "input",
+          "title": "@l10n:field.question",
+          "id": "edit-question",
+          "required": true,
+          "initialField": "question"
+        },
+        {
+          "type": "multiline",
+          "title": "@l10n:field.answer",
+          "id": "edit-answer",
+          "required": true,
+          "initialField": "answer"
+        },
+        {
+          "type": "date",
+          "title": "@l10n:field.nextDate",
+          "id": "edit-nextDate",
+          "required": true,
+          "initialField": "nextDate"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.save",
+          "action": "edit"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.delete",
+          "action": "delete"
+        }
+      ]
+    }
+  ],
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error"
+}

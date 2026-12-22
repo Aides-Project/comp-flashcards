@@ -1,0 +1,565 @@
+{
+  "datasets": [
+    {
+      "id": "flashcards",
+      "name": "Flashcards",
+      "version": 1,
+      "collections": [
+        {
+          "id": "flashcards",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 320
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200
+              },
+              "nextDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "interval": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 365
+              },
+              "document": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "versionOfDocument": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "sourceName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              }
+            },
+            "required": [
+              "id",
+              "question",
+              "answer",
+              "nextDate",
+              "interval",
+              "document",
+              "versionOfDocument",
+              "location",
+              "sourceName"
+            ],
+            "additionalProperties": false
+          },
+          "unique": [
+            "id"
+          ]
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "list",
+      "name": "Read flashcards",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "filter": {
+            "type": "object"
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0,
+            "maxItems": 12
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent",
+        "script",
+        "automation"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "slot": "flashcards",
+        "collection": "flashcards"
+      },
+      "keywords": [
+        "Flashcards",
+        "复习卡"
+      ],
+      "description": "Read matching flashcards with the dataset revision and record versions. Use filter for exact matches or where with field, op and value."
+    },
+    {
+      "id": "save",
+      "name": "Create or update flashcards",
+      "input": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1200
+                },
+                "nextDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "interval": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "document": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "versionOfDocument": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "sourceName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "question",
+                "answer",
+                "nextDate",
+                "interval",
+                "document",
+                "versionOfDocument",
+                "location",
+                "sourceName"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "records",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "create",
+        "update"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "flashcards",
+        "collection": "flashcards"
+      },
+      "description": "Read the dataset revision first. Create with a fresh id. To change a record submit all fields and the exact version from list. Never retry a conflict without a fresh review.",
+      "keywords": [
+        "Flashcards",
+        "复习卡"
+      ],
+      "examples": [
+        "Save the reviewed question and answer"
+      ],
+      "verification": {
+        "changed": "changed",
+        "revision": "revision"
+      }
+    },
+    {
+      "id": "delete",
+      "name": "Delete one record",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "delete"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "delete",
+        "slot": "flashcards",
+        "collection": "flashcards"
+      },
+      "verification": {
+        "changed": "changed",
+        "revision": "revision"
+      },
+      "keywords": [
+        "Flashcards",
+        "复习卡"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Find source passages",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "documents",
+        "slot": "documents"
+      }
+    },
+    {
+      "id": "passage",
+      "name": "Read one selected passage",
+      "input": {
+        "type": "object",
+        "properties": {
+          "document": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        },
+        "required": [
+          "document",
+          "version",
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "script"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "documents",
+        "slot": "documents"
+      }
+    },
+    {
+      "id": "prepare",
+      "name": "Prepare a card from a selected passage",
+      "input": {
+        "type": "object",
+        "properties": {
+          "document": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "document",
+          "version",
+          "location",
+          "question",
+          "id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/prepare.js",
+        "reads": [
+          "passage"
+        ]
+      }
+    },
+    {
+      "id": "grade",
+      "name": "Preview next review date",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "again",
+              "good",
+              "easy"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "grade"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/grade.js",
+        "reads": [
+          "list"
+        ]
+      }
+    },
+    {
+      "id": "due",
+      "name": "Due today or overdue",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "widget",
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/due.js",
+        "reads": [
+          "list"
+        ]
+      },
+      "keywords": [
+        "Flashcards",
+        "复习卡"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "documents",
+      "type": "documents",
+      "name": "Source collection"
+    }
+  ],
+  "notices": [
+    {
+      "id": "due",
+      "slot": "flashcards",
+      "collection": "flashcards",
+      "dateField": "nextDate",
+      "titleField": "question"
+    }
+  ]
+}

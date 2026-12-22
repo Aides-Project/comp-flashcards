@@ -1,0 +1,33 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.due.name",
+  "target": "flashcards",
+  "refresh": 300,
+  "dataSources": [
+    {
+      "id": "due",
+      "operation": "due"
+    }
+  ],
+  "layout": [
+    {
+      "type": "list",
+      "source": "due",
+      "fields": [
+        "question",
+        "nextDate"
+      ],
+      "columns": {
+        "question": {
+          "label": "@l10n:field.question"
+        },
+        "nextDate": {
+          "label": "@l10n:field.nextDate",
+          "format": "date"
+        }
+      }
+    }
+  ],
+  "emptyState": "@l10n:due.empty",
+  "errorState": "@l10n:due.error"
+}

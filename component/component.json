@@ -1,12 +1,36 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "flashcards",
+  "name": "Flashcards",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Create question and answer cards from selected passages and review them when due.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "connectors": [
+    {
+      "id": "flashcards",
+      "name": "Flashcards",
+      "entry": "connector/flashcards.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "flashcards",
+      "name": "Flashcards",
+      "entry": "views/flashcards.json",
+      "requires": [
+        "connector:flashcards"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "due",
+      "name": "Due today or overdue",
+      "entry": "widgets/due.json",
+      "requires": [
+        "connector:flashcards"
+      ]
+    }
   ]
 }
