@@ -50,7 +50,7 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/1148f26b28a698cbe842ac3bab62f0c66e4125aa/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
 
 Set AIDES_DEBUG_SERVER to the absolute debug executable path. To exercise an isolated installation, bind the Flashcards view, read the list and verify dataset retention after removal, run the command below. An optional third argument points to a previously verified ZIP for a package upgrade check. A separate migration rehearsal with existing records is still needed.
 
