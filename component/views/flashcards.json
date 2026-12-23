@@ -28,6 +28,23 @@
   ],
   "actions": [
     {
+      "id": "selection-save",
+      "operation": "save",
+      "name": "@l10n:action.create",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "question": "$state.selection-question",
+            "answer": "$state.selection-answer",
+            "interval": 1,
+            "nextDate": "$state.selection-date"
+          }
+        ]
+      }
+    },
+    {
       "id": "prepare",
       "operation": "prepare",
       "name": "@l10n:action.preview",
@@ -70,8 +87,8 @@
     },
     {
       "id": "edit",
-      "operation": "save",
-      "name": "@l10n:action.save",
+      "operation": "previewedit",
+      "name": "@l10n:action.previewEdit",
       "input": {
         "revision": "$data.rows.revision",
         "records": [
@@ -80,14 +97,18 @@
             "version": "$row.version",
             "question": "$state.edit-question",
             "answer": "$state.edit-answer",
-            "nextDate": "$state.edit-nextDate",
-            "interval": "$row.interval",
-            "document": "$row.document",
-            "versionOfDocument": "$row.versionOfDocument",
-            "location": "$row.location",
-            "sourceName": "$row.sourceName"
+            "nextDate": "$state.edit-nextDate"
           }
         ]
+      }
+    },
+    {
+      "id": "edit-save",
+      "operation": "save",
+      "name": "@l10n:action.confirm",
+      "input": {
+        "revision": "$result.revision",
+        "records": "$result.edits"
       }
     },
     {
@@ -102,6 +123,35 @@
     }
   ],
   "layout": [
+    {
+      "type": "sheet",
+      "title": "@l10n:action.create",
+      "children": [
+        {
+          "type": "input",
+          "title": "@l10n:field.question",
+          "id": "selection-question",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "title": "@l10n:field.answer",
+          "id": "selection-answer",
+          "required": true
+        },
+        {
+          "type": "date",
+          "title": "@l10n:field.nextDate",
+          "id": "selection-date",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.save",
+          "action": "selection-save"
+        }
+      ]
+    },
     {
       "type": "list",
       "title": "@l10n:widget.due.name",
@@ -364,8 +414,35 @@
         },
         {
           "type": "button",
-          "title": "@l10n:action.save",
+          "title": "@l10n:action.previewEdit",
           "action": "edit"
+        },
+        {
+          "type": "result",
+          "action": "edit",
+          "fields": [
+            "question",
+            "answer",
+            "nextDate"
+          ],
+          "columns": {
+            "question": {
+              "label": "@l10n:field.question"
+            },
+            "answer": {
+              "label": "@l10n:field.answer"
+            },
+            "nextDate": {
+              "label": "@l10n:field.nextDate",
+              "format": "date"
+            }
+          },
+          "itemsKey": "edits"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.confirm",
+          "action": "edit-save"
         },
         {
           "type": "button",

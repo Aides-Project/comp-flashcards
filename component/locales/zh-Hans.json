@@ -2,7 +2,7 @@
   "component.name": "复习卡",
   "connector.flashcards.name": "复习卡",
   "view.flashcards.name": "复习卡",
-  "component.description": "选取资料段落制卡，按计划复习。",
+  "component.description": "用选中文字或资料段落制作问答卡，按计划复习。",
   "action.preview": "预览卡片",
   "field.question": "问题",
   "field.answer": "答案",
@@ -27,5 +27,7 @@
   "due.empty": "今天没有待办",
   "due.error": "无法载入待办。",
   "empty": "暂无记录",
-  "error": "无法载入记录。"
+  "error": "无法载入记录。",
+  "action.create": "新建复习卡",
+  "action.previewEdit": "预览修改"
 }

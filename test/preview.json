@@ -12,9 +12,17 @@
         "sourceName": "Study.md",
         "location": "1",
         "version": 1
+      },
+      {
+        "id": "term",
+        "question": "North",
+        "answer": "北",
+        "nextDate": "2028-02-29",
+        "interval": 1,
+        "version": 1
       }
     ],
-    "revision": 1
+    "revision": 2
   },
   "due": {
     "items": [
@@ -29,8 +37,16 @@
         "sourceName": "Study.md",
         "location": "1",
         "version": 1
+      },
+      {
+        "id": "term",
+        "question": "North",
+        "answer": "北",
+        "nextDate": "2028-02-29",
+        "interval": 1,
+        "version": 1
       }
     ],
-    "revision": 1
+    "revision": 2
   }
 }

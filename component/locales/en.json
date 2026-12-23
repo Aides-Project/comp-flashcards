@@ -2,7 +2,7 @@
   "component.name": "Flashcards",
   "connector.flashcards.name": "Flashcards",
   "view.flashcards.name": "Flashcards",
-  "component.description": "Create question and answer cards from selected passages and review them when due.",
+  "component.description": "Create question and answer cards from text or document passages and review them when due.",
   "action.preview": "Preview card",
   "field.question": "Question",
   "field.answer": "Answer",
@@ -27,5 +27,7 @@
   "due.empty": "Nothing due today",
   "due.error": "Could not load the queue.",
   "empty": "No records yet",
-  "error": "Could not load records."
+  "error": "Could not load records.",
+  "action.create": "New flashcard",
+  "action.previewEdit": "Preview changes"
 }

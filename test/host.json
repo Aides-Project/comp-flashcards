@@ -1,0 +1,10 @@
+{
+  "connector": "flashcards",
+  "kind": "view",
+  "page": "flashcards",
+  "operation": "list",
+  "input": {
+    "limit": 500,
+    "sort": "nextDate"
+  }
+}

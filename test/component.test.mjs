@@ -33,7 +33,7 @@ test('Due queue takes its day from the host and fails on a denied read',()=>{
     assert.equal(input.limit,25)
     return sample.rows
   }}})
-  assert.equal(result.items.length,1)
+  assert.equal(result.items.length,2)
   assert.throws(()=>main({},{context,operations:{read(){throw Error('Denied')}}}),/Denied/)
 })
 test('Preparing the card requires the exact source version and paragraph',()=>{
@@ -78,4 +78,58 @@ test('The migration changes only the four source requirements and keeps unique c
   assert.equal(items.properties.version.type,'integer')
   assert.equal(items.additionalProperties,false)
   assert.equal(cards.schema.additionalProperties,false)
+})
+
+test('Selection saves only a new card, without recreating a source or requiring a document',()=>{
+  const action=view.actions.find(a=>a.id==='selection-save')
+  assert.equal(action.operation,'save')
+  assert.deepEqual(action.input,{
+    revision:'$data.rows.revision',
+    records:[{id:'$new.id',question:'$state.selection-question',answer:'$state.selection-answer',interval:1,nextDate:'$state.selection-date'}]
+  })
+  const sheet=view.layout.find(c=>c.type==='sheet'&&c.children.some(child=>child.action===action.id))
+  assert.deepEqual(sheet.children.filter(c=>c.required).map(c=>c.id),['selection-question','selection-answer','selection-date'])
+  assert.equal(view.state.query,'')
+  const save=connector.operations.find(o=>o.id===action.operation)
+  assert.deepEqual(save.execution,{adapter:'storage',action:'commit',slot:'flashcards',collection:'flashcards'})
+  assert.deepEqual(save.availability,['view','agent'])
+  assert.deepEqual(save.effects,['create','update'])
+})
+
+test('Editing and grading preserve the exact metadata of both card types',()=>{
+  const edit=script('previewedit')
+  const grade=script('grade')
+  const preview=view.actions.find(a=>a.id==='edit')
+  assert.equal(preview.operation,'previewedit')
+  assert.deepEqual(mutation('edit-save'),{revision:'$result.revision',records:'$result.edits'})
+  assert.deepEqual(Object.keys(preview.input.records[0]),['id','version','question','answer','nextDate'])
+  const {revision,items}=sample.rows
+  for(const card of items) {
+    const sdk={context:{today:'2028-02-29'},operations:{read(op,args){
+      assert.equal(op,'list')
+      assert.deepEqual(args.ids,[card.id])
+      assert.equal(args.limit,1)
+      return {revision,items:[card]}
+    }}}
+    const fields={id:card.id,version:card.version,question:'下一站？',answer:'北',nextDate:'2028-03-02'}
+    const input={revision,records:[fields]}
+    const output=edit(input,sdk)
+    assert.deepEqual(output,{revision,edits:[{...card,...fields}]})
+    assert.deepEqual(grade({id:card.id,version:card.version,grade:'good'},sdk),
+      {revision,records:[{...card,interval:2,nextDate:'2028-03-02'}]})
+    assert.throws(()=>edit({...input,revision:revision-1},sdk),/changed/)
+    for(const change of [{version:0},{question:'  '},{answer:'\n'}]){
+      assert.throws(()=>edit({revision,records:[{...fields,...change}]},sdk))
+    }
+  }
+})
+
+test('Lost access, offline and removed records cannot produce a save preview',()=>{
+  const fields={id:'study',version:1,question:'Q',answer:'A',nextDate:'2028-02-29'}
+  for(const read of [()=>{throw Error('Revoked')},()=>{throw Error('Offline')},()=>({revision:1,items:[]})]) {
+    const sdk={context:{today:'2028-02-29'},operations:{read}}
+    assert.throws(()=>script('previewedit')({revision:1,records:[fields]},sdk))
+    assert.throws(()=>script('grade')({id:fields.id,version:1,grade:'good'},sdk))
+    assert.throws(()=>script('prepare')({id:'new',question:'Q',version:1,document:'doc',location:'1',revision:1},sdk))
+  }
 })

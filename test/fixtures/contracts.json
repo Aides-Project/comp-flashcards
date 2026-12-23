@@ -231,5 +231,77 @@
       ]
     },
     "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "previewedit",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "study",
+          "version": 1,
+          "question": "Next stop?",
+          "answer": "North",
+          "nextDate": "2028-02-29"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "previewedit",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "study",
+          "version": 1,
+          "question": "Next stop?",
+          "answer": "North",
+          "nextDate": "2028-02-29",
+          "sourceName": "Invented"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "previewedit",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "study",
+          "question": "Next stop?",
+          "answer": "North",
+          "nextDate": "2028-02-29"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "previewedit",
+    "caller": "agent",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "study",
+          "version": 1,
+          "question": "Next stop?",
+          "answer": "North",
+          "nextDate": "2028-02-29"
+        }
+      ]
+    },
+    "expect": "deny"
   }
 ]
