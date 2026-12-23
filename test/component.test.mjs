@@ -58,3 +58,24 @@ test('Review uses civil days, caps the interval and rejects stale cards',()=>{
   assert.equal(run('easy').interval,365)
   assert.equal(connector.notices[0].dateField,'nextDate')
 })
+
+test('The migration changes only the four source requirements and keeps unique card ids',()=>{
+  const [dataset] = connector.datasets
+  const [cards] = dataset.collections
+  const optional = ['document','versionOfDocument','location','sourceName']
+  const required = ['id','question','answer','nextDate','interval']
+  assert.equal(dataset.version,2)
+  assert.deepEqual(dataset.migration,{from:1,changes:[{collection:cards.id,optional}]})
+  assert.deepEqual(cards.schema.required,required)
+  assert.deepEqual(cards.unique,['id'])
+  assert.deepEqual(Object.keys(cards.schema.properties).sort(),[...required,...optional].sort())
+  const save = connector.operations.find(op=>op.id==='save')
+  assert.deepEqual(save.input.required,['records','revision'])
+  const {items,maxItems} = save.input.properties.records
+  assert.equal(maxItems,1)
+  assert.deepEqual(items.required,required)
+  assert.deepEqual(items.properties,{...cards.schema.properties,version:items.properties.version})
+  assert.equal(items.properties.version.type,'integer')
+  assert.equal(items.additionalProperties,false)
+  assert.equal(cards.schema.additionalProperties,false)
+})

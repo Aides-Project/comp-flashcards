@@ -3,7 +3,7 @@
     {
       "id": "flashcards",
       "name": "Flashcards",
-      "version": 1,
+      "version": 2,
       "collections": [
         {
           "id": "flashcards",
@@ -59,11 +59,7 @@
               "question",
               "answer",
               "nextDate",
-              "interval",
-              "document",
-              "versionOfDocument",
-              "location",
-              "sourceName"
+              "interval"
             ],
             "additionalProperties": false
           },
@@ -71,7 +67,21 @@
             "id"
           ]
         }
-      ]
+      ],
+      "migration": {
+        "from": 1,
+        "changes": [
+          {
+            "collection": "flashcards",
+            "optional": [
+              "document",
+              "versionOfDocument",
+              "location",
+              "sourceName"
+            ]
+          }
+        ]
+      }
     }
   ],
   "operations": [
@@ -218,11 +228,7 @@
                 "question",
                 "answer",
                 "nextDate",
-                "interval",
-                "document",
-                "versionOfDocument",
-                "location",
-                "sourceName"
+                "interval"
               ],
               "additionalProperties": false
             },
@@ -258,7 +264,7 @@
         "slot": "flashcards",
         "collection": "flashcards"
       },
-      "description": "Read the dataset revision first. Create with a fresh id. To change a record submit all fields and the exact version from list. Never retry a conflict without a fresh review.",
+      "description": "Read the current revision. Create with a fresh id and no version. For text selections save just the reviewed question, answer, interval, nextDate and id. Never invent a source. For edits keep all existing source fields and the exact version. Review conflicts before retrying.",
       "keywords": [
         "Flashcards",
         "复习卡"

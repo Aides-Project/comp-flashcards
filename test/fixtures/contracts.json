@@ -79,5 +79,157 @@
       "version": 1
     },
     "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "revision": 4,
+      "records": [
+        {
+          "id": "new",
+          "question": "Which direction?",
+          "answer": "North",
+          "nextDate": "2028-02-29",
+          "interval": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "revision": 4,
+      "records": [
+        {
+          "id": "new",
+          "question": "Which direction?",
+          "answer": "North",
+          "nextDate": "2028-02-29",
+          "interval": 1,
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "revision": 4,
+      "records": [
+        {
+          "id": "study",
+          "question": "What changes?",
+          "answer": "Direction",
+          "nextDate": "2028-02-29",
+          "interval": 1,
+          "document": "32C5A2AA-A290-422C-AB94-93353E944447",
+          "versionOfDocument": 1,
+          "sourceName": "Study.md",
+          "location": "1",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "revision": 4,
+      "records": [
+        {
+          "id": "new",
+          "question": "Which direction?",
+          "answer": "North",
+          "nextDate": "2028-02-29",
+          "interval": 1,
+          "document": "not-a-document"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "revision": 4,
+      "records": [
+        {
+          "id": "new",
+          "question": "Which direction?",
+          "answer": "",
+          "nextDate": "2028-02-29",
+          "interval": 1
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "revision": 4,
+      "records": [
+        {
+          "id": "new",
+          "question": "",
+          "answer": "North",
+          "nextDate": "2028-02-29",
+          "interval": 1
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "revision": 4,
+      "records": [
+        {
+          "id": "new",
+          "question": "Which direction?",
+          "answer": "North",
+          "nextDate": "2028-02-29",
+          "interval": 1,
+          "extra": "hidden text"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "save",
+    "caller": "widget",
+    "input": {
+      "revision": 4,
+      "records": [
+        {
+          "id": "new",
+          "question": "Which direction?",
+          "answer": "North",
+          "nextDate": "2028-02-29",
+          "interval": 1
+        }
+      ]
+    },
+    "expect": "deny"
   }
 ]
