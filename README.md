@@ -119,7 +119,7 @@ node .aides-tools/cli/index.mts preview component views/flashcards.json normal t
 node .aides-tools/cli/isolated.mts dist/flashcards-1.1.0.zip test/host.json
 ~~~
 
-The [isolated developer flow](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/docs/development.md#reproduce-an-isolated-installation)
+The [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
 checks installation, view binding, list access and data retention after
 removal. Pass a previously verified ZIP as the optional third argument for
 an upgrade check. Rehearse the dataset migration separately with existing
@@ -129,7 +129,7 @@ exclusively. GitHub Releases provide version notes for subscribers.
 ## Contributing
 
 Follow the [contribution guide](CONTRIBUTING.md), [development checklist](AGENTS.md)
-and [public specification](https://github.com/Aides-Project/components/tree/1e0dbc31301348e69835eaa5a08df7d876e994f8/specifications/v1).
+and [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1).
 Include a synthetic regression case, document permission or migration changes
 and update the [changelog](CHANGELOG.md).
 
