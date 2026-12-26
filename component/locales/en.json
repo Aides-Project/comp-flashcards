@@ -24,10 +24,12 @@
   "action.save": "Save",
   "action.delete": "Delete",
   "widget.due.name": "Due today or overdue",
-  "due.empty": "Nothing due today",
+  "due.empty": "No cards due today",
   "due.error": "Could not load the queue.",
-  "empty": "No records yet",
+  "empty": "No cards to show",
   "error": "Could not load records.",
   "action.create": "New flashcard",
-  "action.previewEdit": "Preview changes"
+  "action.previewEdit": "Preview changes",
+  "field.total": "Cards due",
+  "action.reveal": "Show answer"
 }

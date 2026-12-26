@@ -3,6 +3,7 @@
   "kind": "view",
   "page": "flashcards",
   "operation": "list",
+  "trigger": "source",
   "input": {
     "limit": 500,
     "sort": "nextDate"

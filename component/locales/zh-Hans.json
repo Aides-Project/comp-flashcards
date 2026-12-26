@@ -24,10 +24,12 @@
   "action.save": "保存",
   "action.delete": "删除",
   "widget.due.name": "今日或逾期",
-  "due.empty": "今天没有待办",
-  "due.error": "无法载入待办。",
-  "empty": "暂无记录",
+  "due.empty": "今天没有待复习的卡片",
+  "due.error": "无法载入复习队列。",
+  "empty": "暂无可显示的复习卡",
   "error": "无法载入记录。",
   "action.create": "新建复习卡",
-  "action.previewEdit": "预览修改"
+  "action.previewEdit": "预览修改",
+  "field.total": "待复习总数",
+  "action.reveal": "查看答案"
 }

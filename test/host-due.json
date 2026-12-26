@@ -1,0 +1,7 @@
+{
+  "connector": "flashcards",
+  "kind": "view",
+  "page": "flashcards",
+  "operation": "due",
+  "input": {}
+}

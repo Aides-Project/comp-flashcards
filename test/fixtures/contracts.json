@@ -303,5 +303,93 @@
       ]
     },
     "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "due",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "due",
+    "caller": "agent",
+    "input": {
+      "answer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "due",
+    "caller": "agent",
+    "input": {
+      "today": "2028-02-29"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "due",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "due",
+    "caller": "view",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "ids": [
+        "study"
+      ],
+      "filter": {
+        "version": 1
+      },
+      "revision": 2,
+      "limit": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "grade",
+    "caller": "view",
+    "input": {
+      "id": "study",
+      "version": 1,
+      "grade": "good"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "grade",
+    "caller": "agent",
+    "input": {
+      "id": "study",
+      "version": 1,
+      "grade": "good"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "flashcards",
+    "operation": "grade",
+    "caller": "widget",
+    "input": {
+      "id": "study",
+      "version": 1,
+      "grade": "good"
+    },
+    "expect": "deny"
   }
 ]

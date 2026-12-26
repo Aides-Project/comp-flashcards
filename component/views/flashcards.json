@@ -67,6 +67,21 @@
       }
     },
     {
+      "id": "reveal",
+      "operation": "list",
+      "name": "@l10n:action.reveal",
+      "input": {
+        "ids": [
+          "$row.id"
+        ],
+        "filter": {
+          "version": "$row.version"
+        },
+        "revision": "$data.due.revision",
+        "limit": 1
+      }
+    },
+    {
       "id": "grade",
       "operation": "grade",
       "name": "@l10n:action.grade",
@@ -153,13 +168,27 @@
       ]
     },
     {
+      "type": "stat",
+      "source": "due",
+      "title": "@l10n:field.total",
+      "fields": [
+        "total"
+      ],
+      "columns": {
+        "total": {
+          "label": "@l10n:field.total",
+          "format": "decimal",
+          "scale": 0
+        }
+      }
+    },
+    {
       "type": "list",
       "title": "@l10n:widget.due.name",
       "source": "due",
       "fields": [
         "question",
-        "nextDate",
-        "answer"
+        "nextDate"
       ],
       "columns": {
         "question": {
@@ -168,13 +197,26 @@
         "nextDate": {
           "label": "@l10n:field.nextDate",
           "format": "date"
-        },
-        "answer": {
-          "label": "@l10n:field.answer",
-          "detail": true
         }
       },
       "children": [
+        {
+          "type": "button",
+          "title": "@l10n:action.reveal",
+          "action": "reveal"
+        },
+        {
+          "type": "result",
+          "action": "reveal",
+          "fields": [
+            "answer"
+          ],
+          "columns": {
+            "answer": {
+              "label": "@l10n:field.answer"
+            }
+          }
+        },
         {
           "type": "segmented",
           "id": "grade",
@@ -453,5 +495,18 @@
     }
   ],
   "emptyState": "@l10n:empty",
-  "errorState": "@l10n:error"
+  "errorState": "@l10n:error",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "flashcards",
+      "operation": "due",
+      "layout": "list",
+      "fields": [
+        "total",
+        "items.question",
+        "items.nextDate"
+      ]
+    }
+  ]
 }

@@ -31,9 +31,9 @@ test('Due queue takes its day from the host and fails on a denied read',()=>{
     assert.equal(input.where[0].value,context.today)
     assert.equal(input.where[0].op,'lte')
     assert.equal(input.limit,25)
-    return sample.rows
+    return {...sample.rows,total:2,partial:false}
   }}})
-  assert.equal(result.items.length,2)
+  assert.deepEqual(result,sample.due)
   assert.throws(()=>main({},{context,operations:{read(){throw Error('Denied')}}}),/Denied/)
 })
 test('Preparing the card requires the exact source version and paragraph',()=>{
@@ -131,5 +131,78 @@ test('Lost access, offline and removed records cannot produce a save preview',()
     assert.throws(()=>script('previewedit')({revision:1,records:[fields]},sdk))
     assert.throws(()=>script('grade')({id:fields.id,version:1,grade:'good'},sdk))
     assert.throws(()=>script('prepare')({id:'new',question:'Q',version:1,document:'doc',location:'1',revision:1},sdk))
+  }
+})
+
+test('Chat reuses the Flashcards View for one read-only summary and has no action',()=>{
+  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.views[0].id,'flashcards')
+  assert.deepEqual(manifest.views[0].requires,['connector:flashcards'])
+  assert.deepEqual(view.chat,[{mode:'summary',connector:'flashcards',operation:'due',
+    layout:'list',fields:['total','items.question','items.nextDate']}])
+  const due=connector.operations.find(o=>o.id==='due')
+  assert.deepEqual(due.effects,['read'])
+  assert.deepEqual(due.execution.reads,['list'])
+  assert.deepEqual(due.availability,['widget','agent','view'])
+  assert.deepEqual(connector.operations.find(o=>o.id==='grade').availability,['view'])
+  const widget=JSON.parse(load(manifest.widgets[0].entry))
+  assert.equal(widget.chat,undefined)
+  assert.equal(widget.target,'flashcards')
+  const rows=due.output.properties.items
+  assert.equal(rows.maxItems,25)
+  assert.equal(rows.items.additionalProperties,false)
+  assert.deepEqual(Object.keys(rows.items.properties).sort(),['id','nextDate','question','version'])
+  for (const lang of [en,zh]) {
+    for (const key of ['connector.flashcards.name','field.total','field.question','field.nextDate','empty','due.empty','action.reveal'])
+      assert.ok(lang[key]?.trim(),key)
+  }
+})
+
+test('Queue excludes answer and source data, distinguishes totals from a partial page and handles no matches',()=>{
+  const run=output=>script('due')({},{
+    context:{today:'2028-02-29'},operations:{read:()=>output}
+  })
+  const empty={items:[],total:0,partial:false,revision:5}
+  assert.deepEqual(run(empty),empty)
+  const rows=Array.from({length:25},(_,index)=>({
+    ...sample.rows.items[0], id:'card-'+index, question:'Question '+index,
+    answer:'Hidden answer',internalNote:'Other data',nextDate:index===0?'2028-02-28':'2028-02-29'
+  }))
+  const result=run({...empty,items:rows,total:27,partial:true,unexpected:'Secret'})
+  assert.deepEqual(result,{total:27,partial:true,revision:5,
+    items:rows.map(({id,version,question,nextDate})=>({id,version,question,nextDate}))})
+  const limited={question:'Selected fields only',nextDate:'2028-02-29'}
+  assert.deepEqual(run({...empty,items:[limited],total:1}).items,[limited])
+  for (const bad of [
+    {items:rows,total:24},{items:[...rows,rows[0]],total:26},
+    {items:[{...limited,question:undefined}],total:1},
+    {items:[{...limited,nextDate:'2028-03-01'}],total:1},
+    {total:undefined},{revision:undefined}
+  ]) assert.throws(()=>run({...empty,...bad}),/unavailable/)
+})
+
+test('A due answer needs an explicit View read of the selected version at the same revision',()=>{
+  const queue=view.layout.find(node=>node.type==='list' && node.source==='due')
+  assert.deepEqual(queue.fields,['question','nextDate'])
+  const reveal=view.actions.find(a=>a.id==='reveal')
+  assert.equal(reveal.operation,'list')
+  assert.deepEqual(reveal.input,{ids:['$row.id'],filter:{version:'$row.version'},
+    revision:'$data.due.revision',limit:1})
+  const controls=queue.children.filter(c=>c.action==='reveal')
+  assert.deepEqual(controls.map(c=>c.type),['button','result'])
+  assert.deepEqual(controls[1].fields,['answer'])
+  assert.equal(mutation('grade').version,'$row.version')
+  assert.deepEqual(mutation('grade-save'),{revision:'$result.revision',records:'$result.records'})
+})
+
+test('Failed due reads never return cached questions or silently retry',()=>{
+  for (const reason of ['Expired','Revoked','Offline','Denied']) {
+    let attempts=0
+    const sdk={context:{today:'2028-02-29'},operations:{read(){
+      attempts++
+      throw Error(reason)
+    }}}
+    assert.throws(()=>script('due')({},sdk),{message:reason})
+    assert.equal(attempts,1)
   }
 })

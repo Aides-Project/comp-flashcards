@@ -28,25 +28,22 @@
     "items": [
       {
         "id": "study",
+        "version": 1,
         "question": "What changes?",
-        "answer": "Direction",
-        "nextDate": "2028-02-29",
-        "interval": 1,
-        "document": "32C5A2AA-A290-422C-AB94-93353E944447",
-        "versionOfDocument": 1,
-        "sourceName": "Study.md",
-        "location": "1",
-        "version": 1
+        "nextDate": "2028-02-29"
       },
       {
         "id": "term",
+        "version": 1,
         "question": "North",
-        "answer": "北",
-        "nextDate": "2028-02-29",
-        "interval": 1,
-        "version": 1
+        "nextDate": "2028-02-29"
       }
     ],
-    "revision": 2
+    "revision": 2,
+    "total": 2,
+    "partial": false
+  },
+  "passages": {
+    "items": []
   }
 }
