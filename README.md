@@ -105,12 +105,7 @@ compatible component.
 
 ### Reproduce the checks
 
-Use Node.js 24.12 or later. Reusable workflows must pin the same
-reviewed tools commit. The current workflow pin predates chat summaries.
-For this development version use a reviewed checkout of the component tools
-with `chatSummary:1` support in `.aides-tools`. Run these commands from the
-repository root after the shared tools pin has been updated, or skip the
-first two commands with that local checkout.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Run these commands from the repository root.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
@@ -136,7 +131,7 @@ node .aides-tools/cli/isolated.mts dist/flashcards-1.2.0.zip test/host.json
 node .aides-tools/cli/isolated.mts dist/flashcards-1.2.0.zip test/host-due.json
 ~~~
 
-The [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
+The [isolated developer flow](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation)
 checks installation, view binding, list access and data retention after
 removal. Pass a previously verified ZIP as the optional third argument for
 an upgrade check. Rehearse the dataset migration separately with existing
@@ -146,7 +141,7 @@ exclusively. GitHub Releases provide version notes for subscribers.
 ## Contributing
 
 Follow the [contribution guide](CONTRIBUTING.md), [development checklist](AGENTS.md)
-and [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1).
+and [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1).
 Include a synthetic regression case, document permission or migration changes
 and update the [changelog](CHANGELOG.md).
 
