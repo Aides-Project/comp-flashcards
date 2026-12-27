@@ -206,3 +206,28 @@ test('Failed due reads never return cached questions or silently retry',()=>{
     assert.equal(attempts,1)
   }
 })
+
+test('Due widget previews localized questions and dates without changing the live queue',()=>{
+  const widget=JSON.parse(load(manifest.widgets[0].entry))
+  assert.equal(widget.size,'medium')
+  assert.deepEqual(widget.dataSources,[{id:'due',operation:'due'}])
+  assert.deepEqual(widget.layout[0].fields,['question','nextDate'])
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  assert.equal(sample.rows.length,4)
+  for(const locale of [en,zh]){
+    const questions=new Set()
+    for(const row of sample.rows){
+      assert.deepEqual(Object.keys(row).sort(),['title','value'])
+      for(const ref of Object.values(row)){
+        assert.match(ref,/^@l10n:widget\.due\.sample\./)
+        assert.ok(locale[ref.slice(6)]?.trim())
+      }
+      questions.add(locale[row.title.slice(6)])
+    }
+    assert.equal(questions.size,sample.rows.length)
+    assert.deepEqual(sample.rows.map(row=>locale[row.value.slice(6)]),
+      locale===en ? ['2 days ago','Yesterday','Today','Today'] : ['前天','昨天','今天','今天'])
+  }
+})

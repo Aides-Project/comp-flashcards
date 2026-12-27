@@ -11,7 +11,10 @@ based on how well you remembered it.
 - Review the exact excerpt, source and location before saving a card.
 - Expand a due question and choose **Show answer**. Edit the question, answer or next
   review date in the card table.
-- See up to 25 questions in the **Due today or overdue** widget. For reminders,
+- Choose **Edit widgets** to preview **Due today or overdue** with sample
+  questions and review dates. Small shows one question, medium (the default)
+  up to three and large up to six. Open Flashcards to review the queue.
+- For reminders,
   enable the due rule separately in Aides and choose a local time, time zone
   and destination. An empty queue needs no notification.
 - Ask “What should I review today?” in chat to see the total due and up to
@@ -73,7 +76,8 @@ the receipt before retrying.
 ### Unreleased
 
 This checkout targets Aides 0.8.6 or later, schema 1 and presentation 4.
-Chat requires the host capability `chatSummary:1`.
+Chat requires the host capability `chatSummary:1`. The widget uses
+`widgetPresentation:1`. Its preview works offline without reading the deck.
 With an eligible destination, select text in an Aides view and choose
 **Add to Flashcards**, or use **New flashcard** in Flashcards. Check the
 destination, question, answer and first review date before approving.
@@ -99,6 +103,8 @@ compatible component.
 
 当前开发版需要 Aides 0.8.6 或更高版本。授权到期查询及其卡集读取后，可在聊天中问「今天要复习什么？」。摘要显示待复习总数和最多 25 道题的题目与日期，包含逾期卡片。进入同一绑定的复习卡页面，展开问题并点击「查看答案」。页面会按授权读取单条记录并核对版本与卡集修订。评分和保存仍在页面内完成。同一连接也可能允许 Agent 直接读取卡集，访问答案和资料出处。授权前请核对可读字段。
 
+在「编辑小组件」中预览「今日或逾期」，示例问题和复习日期无需联网，也不会读取卡集。小号显示一道题，中号默认最多显示三道题，大号最多显示六道题。打开复习卡即可开始复习。
+
 此版本还支持选中文字后选择「添加到复习卡」，或在复习卡页面选择「新建复习卡」。核对目标卡集、问题、答案与日期后再保存。这两种方式都无需授权资料库。编辑已有卡片时，先预览修改再保存，原有来源与复习间隔会保留。
 
 升级前请保留旧卡集的独立备份。预览并确认升级至第 2 版卡集后，重新核查绑定与权限。四个来源字段改为可选，原卡内容与记录版本保持不变。旧组件无法管理新版卡集。若需回退，请保留新版卡集，另将旧版备份绑定到兼容组件。遇到断线或授权失效时，先检查原工作区的回执和卡集，避免重复保存。
@@ -107,7 +113,7 @@ compatible component.
 
 Use Node.js 24.12 or later. The [workflow pin](.github/workflows/check.yml)
 applies to the previous package format. Until the shared tools are updated,
-use a local checkout with `connectors/` support at `.aides-tools` and skip
+use a local checkout supporting `connectors/` and `widgetPresentation:1` at `.aides-tools` and skip
 the first two commands below. Run the checks from the repository root.
 
 ~~~sh
@@ -130,6 +136,7 @@ executable. Use only synthetic records.
 
 ~~~sh
 node .aides-tools/cli/index.mts preview component views/flashcards.json normal test/preview.json en
+node .aides-tools/cli/index.mts preview component widgets/due.json normal - en --size medium
 node .aides-tools/cli/isolated.mts dist/flashcards-1.2.0.zip test/host.json
 node .aides-tools/cli/isolated.mts dist/flashcards-1.2.0.zip test/host-due.json
 ~~~

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Preview the due queue in three sizes with sample questions and review dates in English or Simplified Chinese. The preview never reads your cards.
+- 「今日或逾期」小组件支持三种尺寸，可用中英文示例题目与复习日期预览，无需读取卡集。
 - The connector and its four scripts now use the `connectors/` directory. This build requires Aides 0.8.6 or later.
 
 ## 1.2.0

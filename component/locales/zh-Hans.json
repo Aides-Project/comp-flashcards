@@ -31,5 +31,13 @@
   "action.create": "新建复习卡",
   "action.previewEdit": "预览修改",
   "field.total": "待复习总数",
-  "action.reveal": "查看答案"
+  "action.reveal": "查看答案",
+  "widget.due.sample.capital.title": "日本的首都？",
+  "widget.due.sample.capital.value": "前天",
+  "widget.due.sample.ocean.title": "最大的大洋？",
+  "widget.due.sample.ocean.value": "昨天",
+  "widget.due.sample.planet.title": "哪颗行星是红色的？",
+  "widget.due.sample.planet.value": "今天",
+  "widget.due.sample.fraction.title": "80 的 15% 是多少？",
+  "widget.due.sample.fraction.value": "今天"
 }

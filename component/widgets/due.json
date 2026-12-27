@@ -29,5 +29,40 @@
     }
   ],
   "emptyState": "@l10n:due.empty",
-  "errorState": "@l10n:due.error"
+  "errorState": "@l10n:due.error",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.due.sample.capital.title",
+          "value": "@l10n:widget.due.sample.capital.value"
+        },
+        {
+          "title": "@l10n:widget.due.sample.ocean.title",
+          "value": "@l10n:widget.due.sample.ocean.value"
+        },
+        {
+          "title": "@l10n:widget.due.sample.planet.title",
+          "value": "@l10n:widget.due.sample.planet.value"
+        },
+        {
+          "title": "@l10n:widget.due.sample.fraction.title",
+          "value": "@l10n:widget.due.sample.fraction.value"
+        }
+      ]
+    }
+  }
 }
