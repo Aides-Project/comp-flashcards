@@ -22,7 +22,7 @@ test('Only user actions change records and preserve observed versions',()=>{
   assert.equal(mutation('delete').version,'$row.version')
   for (const ref of view.dataSources) assert.deepEqual(connector.operations.find(op=>op.id===ref.operation).effects,['read'])
 })
-const script = name => Function(load('connector/scripts/'+name+'.js')+';return main')()
+const script = name => Function(load('connectors/scripts/'+name+'.js')+';return main')()
 test('Due queue takes its day from the host and fails on a denied read',()=>{
   const main=script('due')
   const context={today:'2028-02-29'}
@@ -135,7 +135,7 @@ test('Lost access, offline and removed records cannot produce a save preview',()
 })
 
 test('Chat reuses the Flashcards View for one read-only summary and has no action',()=>{
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.equal(manifest.views[0].id,'flashcards')
   assert.deepEqual(manifest.views[0].requires,['connector:flashcards'])
   assert.deepEqual(view.chat,[{mode:'summary',connector:'flashcards',operation:'due',

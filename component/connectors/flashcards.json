@@ -464,7 +464,7 @@
       ],
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/prepare.js",
+        "script": "connectors/scripts/prepare.js",
         "reads": [
           "passage"
         ]
@@ -513,7 +513,7 @@
       ],
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/grade.js",
+        "script": "connectors/scripts/grade.js",
         "reads": [
           "list"
         ]
@@ -596,7 +596,7 @@
       ],
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/due.js",
+        "script": "connectors/scripts/due.js",
         "reads": [
           "list"
         ]
@@ -681,7 +681,7 @@
       ],
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/previewedit.js",
+        "script": "connectors/scripts/previewedit.js",
         "reads": [
           "list"
         ]

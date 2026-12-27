@@ -43,7 +43,7 @@ The interval is capped at 365 days.
 
 ## Requirements
 
-Flashcards 1.2.0 requires Aides 0.8.3 or later. A source collection is only
+This development build requires Aides 0.8.6 or later. A source collection is only
 needed to quote passages. No external service or separate account is required.
 
 ## Permissions
@@ -70,9 +70,9 @@ the receipt before retrying.
 
 ## Development
 
-### Unreleased 1.2.0
+### Unreleased
 
-This checkout targets Aides 0.8.3 or later, schema 1 and presentation 4.
+This checkout targets Aides 0.8.6 or later, schema 1 and presentation 4.
 Chat requires the host capability `chatSummary:1`.
 With an eligible destination, select text in an Aides view and choose
 **Add to Flashcards**, or use **New flashcard** in Flashcards. Check the
@@ -97,7 +97,7 @@ compatible component.
 
 已上架的 1.0.0 需要单独授权来源集合。检索资料段落，展开匹配的原文，输入问题并预览卡片。核对答案与出处后保存。复习时展开问题查看答案，选择掌握程度，预览并确认下次复习日期。
 
-开发中的 1.2.0 需要 Aides 0.8.3 或更高版本。授权到期查询及其卡集读取后，可在聊天中问「今天要复习什么？」。摘要显示待复习总数和最多 25 道题的题目与日期，包含逾期卡片。进入同一绑定的复习卡页面，展开问题并点击「查看答案」。页面会按授权读取单条记录并核对版本与卡集修订。评分和保存仍在页面内完成。同一连接也可能允许 Agent 直接读取卡集，访问答案和资料出处。授权前请核对可读字段。
+当前开发版需要 Aides 0.8.6 或更高版本。授权到期查询及其卡集读取后，可在聊天中问「今天要复习什么？」。摘要显示待复习总数和最多 25 道题的题目与日期，包含逾期卡片。进入同一绑定的复习卡页面，展开问题并点击「查看答案」。页面会按授权读取单条记录并核对版本与卡集修订。评分和保存仍在页面内完成。同一连接也可能允许 Agent 直接读取卡集，访问答案和资料出处。授权前请核对可读字段。
 
 此版本还支持选中文字后选择「添加到复习卡」，或在复习卡页面选择「新建复习卡」。核对目标卡集、问题、答案与日期后再保存。这两种方式都无需授权资料库。编辑已有卡片时，先预览修改再保存，原有来源与复习间隔会保留。
 
@@ -105,7 +105,10 @@ compatible component.
 
 ### Reproduce the checks
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Run these commands from the repository root.
+Use Node.js 24.12 or later. The [workflow pin](.github/workflows/check.yml)
+applies to the previous package format. Until the shared tools are updated,
+use a local checkout with `connectors/` support at `.aides-tools` and skip
+the first two commands below. Run the checks from the repository root.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools

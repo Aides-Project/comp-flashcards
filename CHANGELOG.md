@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The connector and its four scripts now use the `connectors/` directory. This build requires Aides 0.8.6 or later.
+
 ## 1.2.0
 
 ### Added
